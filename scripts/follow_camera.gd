@@ -26,10 +26,12 @@ func _physics_process(delta: float) -> void:
 	if _target == null:
 		return
 	var cfg: Dictionary = MODES[mode]
-	var basis := _target.global_transform.basis
-	var desired_pos := _target.global_position + basis * cfg["offset"]
+	var basis: Basis = _target.global_transform.basis
+	var offset: Vector3 = cfg["offset"]
+	var look_ahead: Vector3 = cfg["look_ahead"]
+	var desired_pos: Vector3 = _target.global_position + basis * offset
 	desired_pos.y = maxf(desired_pos.y, 1.8)
 	global_position = global_position.lerp(desired_pos, clampf(delta * 7.5, 0.0, 1.0))
 
-	var look_pos := _target.global_position + basis * cfg["look_ahead"]
+	var look_pos: Vector3 = _target.global_position + basis * look_ahead
 	look_at(look_pos, Vector3.UP)
